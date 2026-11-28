@@ -1,16 +1,64 @@
-# React + Vite
+## 🐳 Executando com Docker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O GameVault possui um ambiente de desenvolvimento containerizado com Docker Compose, permitindo executar o frontend e o backend de forma integrada.
 
-Currently, two official plugins are available:
+### Pré-requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Git
+- Docker
+- Docker Compose v2
+- Chave de acesso à API RAWG
 
-## React Compiler
+### Configuração do ambiente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Na raiz do projeto, crie o arquivo de variáveis de ambiente a partir do modelo disponibilizado:
 
-## Expanding the ESLint configuration
+```bash
+cp backend/.env.example backend/.env
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Edite o arquivo `backend/.env` e informe sua chave da API RAWG:
+
+```env
+RAWG_API_KEY=sua_chave_aqui
+```
+
+### Iniciando a aplicação
+
+```bash
+docker compose up --build
+```
+
+### Endereços da aplicação
+
+| Serviço      | Endereço                        |
+| ------------ | ------------------------------- |
+| Frontend     | http://localhost:5173           |
+| Backend      | http://localhost:3000           |
+| API de jogos | http://localhost:3000/api/games |
+
+### Ambiente de desenvolvimento
+
+O ambiente possui suporte à atualização automática do código:
+
+- Frontend: Hot Module Replacement (HMR) com Vite.
+- Backend: reinicialização automática com Node.js Watch Mode.
+- Comunicação entre serviços através da rede interna do Docker.
+
+Não é necessário instalar o Node.js ou as dependências diretamente na máquina.
+
+Caso sejam adicionadas ou atualizadas dependências, reconstrua as imagens:
+
+```bash
+docker compose up --build
+```
+
+### Encerrando a aplicação
+
+```bash
+docker compose down
+```
+
+### Segurança
+
+O arquivo `.env` não deve ser versionado, pois contém credenciais privadas de acesso à API RAWG.
